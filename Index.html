@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus OS - Ultimate Cloud</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+
+    <div id="auth-screen" class="screen active-screen">
+        <div class="auth-card glass-morphism">
+            <div class="logo-area">
+                <i class="fa-solid fa-atom fa-spin"></i>
+                <h1>NEXUS OS</h1>
+            </div>
+            
+            <div class="tab-switcher">
+                <button onclick="switchAuth('login')" id="btn-login" class="active">Login</button>
+                <button onclick="switchAuth('register')" id="btn-reg">Register</button>
+            </div>
+
+            <form id="loginForm">
+                <div class="input-box">
+                    <i class="fa-solid fa-envelope"></i>
+                    <input type="email" id="lEmail" placeholder="Enter Email" required>
+                </div>
+                <div class="input-box">
+                    <i class="fa-solid fa-key"></i>
+                    <input type="password" id="lPass" placeholder="Enter Password" required>
+                </div>
+                <button type="submit" class="cta-btn">INITIALIZE SYSTEM</button>
+            </form>
+
+            <form id="regForm" style="display:none;">
+                <div class="input-box">
+                    <i class="fa-solid fa-user-astronaut"></i>
+                    <input type="text" id="rName" placeholder="Username" required>
+                </div>
+                <div class="input-box">
+                    <i class="fa-solid fa-envelope"></i>
+                    <input type="email" id="rEmail" placeholder="Email Address" required>
+                </div>
+                <div class="input-box">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="rPass" placeholder="Create Password" required>
+                </div>
+                <button type="submit" class="cta-btn">CREATE IDENTITY</button>
+            </form>
+            <p id="authMsg" class="status-msg"></p>
+        </div>
+    </div>
+
+    <div id="app-screen" class="screen">
+        
+        <aside class="sidebar glass-morphism">
+            <div class="user-profile">
+                <div class="avatar" id="userAvatar">U</div>
+                <span id="userName">User</span>
+            </div>
+            
+            <nav class="nav-links">
+                <button onclick="openTool('vault')" class="nav-btn active">
+                    <i class="fa-solid fa-images"></i> Vault
+                </button>
+                <button onclick="openTool('notes')" class="nav-btn">
+                    <i class="fa-solid fa-note-sticky"></i> Notes
+                </button>
+                <button onclick="openTool('tasks')" class="nav-btn">
+                    <i class="fa-solid fa-list-check"></i> Tasks
+                </button>
+                <button onclick="openTool('tools')" class="nav-btn">
+                    <i class="fa-solid fa-screwdriver-wrench"></i> Tools
+                </button>
+            </nav>
+
+            <button onclick="logout()" class="logout-btn">
+                <i class="fa-solid fa-power-off"></i> Logout
+            </button>
+        </aside>
+
+        <main class="main-content">
+            
+            <div id="view-vault" class="view active-view">
+                <header class="view-header">
+                    <h2><i class="fa-solid fa-cloud"></i> Cloud Storage</h2>
+                    <button class="add-btn" onclick="document.getElementById('fileIn').click()">
+                        <i class="fa-solid fa-upload"></i> Upload
+                    </button>
+                    <input type="file" id="fileIn" hidden accept="image/*">
+                </header>
+                <div id="galleryGrid" class="grid-container">
+                    </div>
+            </div>
+
+            <div id="view-notes" class="view">
+                <header class="view-header">
+                    <h2><i class="fa-solid fa-book"></i> Secret Notes</h2>
+                    <button class="add-btn" onclick="addNoteUI()">
+                        <i class="fa-solid fa-plus"></i> New Note
+                    </button>
+                </header>
+                <div id="notesGrid" class="grid-container">
+                    </div>
+            </div>
+
+            <div id="view-tasks" class="view">
+                <header class="view-header">
+                    <h2><i class="fa-solid fa-check-double"></i> Task Manager</h2>
+                </header>
+                <div class="task-input-area glass-morphism">
+                    <input type="text" id="newTaskInput" placeholder="What needs to be done?">
+                    <button onclick="addTask()">Add</button>
+                </div>
+                <ul id="taskList" class="task-list">
+                    </ul>
+            </div>
+
+            <div id="view-tools" class="view">
+                <header class="view-header">
+                    <h2><i class="fa-solid fa-microchip"></i> Utilities</h2>
+                </header>
+                <div class="tools-grid">
+                    <div class="tool-card glass-morphism">
+                        <h3>Password Gen</h3>
+                        <div class="gen-box">
+                            <input type="text" id="genPassResult" readonly value="Click Generate">
+                            <button onclick="generatePass()">Generate</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script type="module" src="app.js"></script>
+    
+    <script>
+        // Tab Switcher for Login/Reg
+        window.switchAuth = (tab) => {
+            document.querySelectorAll('#auth-screen form').forEach(f => f.style.display = 'none');
+            document.querySelectorAll('.tab-switcher button').forEach(b => b.classList.remove('active'));
+            if(tab === 'login') {
+                document.getElementById('loginForm').style.display = 'block';
+                document.getElementById('btn-login').classList.add('active');
+            } else {
+                document.getElementById('regForm').style.display = 'block';
+                document.getElementById('btn-reg').classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>
